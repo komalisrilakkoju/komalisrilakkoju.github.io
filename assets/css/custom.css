@@ -1,0 +1,132 @@
+/* Website typography */
+body {
+    font-family: Arial, sans-serif;
+    color: #444;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* All headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: Arial, sans-serif;
+    color: #1673A5;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Heading sizes */
+h1 {
+    font-size: 40px;
+}
+
+h2 {
+    font-size: 34px;
+}
+
+h3 {
+    font-size: 27px;
+}
+
+h4 {
+    font-size: 23px;
+}
+
+h5 {
+    font-size: 21px;
+}
+
+h6 {
+    font-size: 19px;
+}
+
+/* Paragraphs */
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #444;
+}
+
+/* Buttons */
+.btn,
+button {
+    background-color: #176b9b;
+    color: white;
+    border: 2px solid #176b9b;
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: 0.3s;
+}
+
+.btn:hover,
+button:hover {
+    background-color: #0d496d;
+    border-color: #0d496d;
+    transform: translateY(-2px);
+}
+
+.btn:active,
+button:active {
+    transform: scale(0.97);
+}
+
+/* Links */
+a {
+    color: #176b9b;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #0d496d;
+    text-decoration: underline;
+}
+
+/* About Section */
+.about .content {
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Resume Section */
+.resume .resume-item {
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+/* Portfolio Section */
+.portfolio .portfolio-item {
+    padding: 12px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Navigation Bar */
+#header .navmenu a {
+    background-color: #e2f0e5;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+#header .navmenu a:hover {
+    background-color: #4caf70;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Back to Top Button */
+.scroll-top {
+    background-color: #4caf70;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    transition: 0.3s;
+}
+
+.scroll-top:hover {
+    background-color: #328653;
+    transform: translateY(-4px);
+}
