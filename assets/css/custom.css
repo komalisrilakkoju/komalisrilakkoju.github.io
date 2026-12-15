@@ -351,3 +351,24 @@ ol li {
         transform: translateY(-20px);
     }
 }
+
+/* Disabled Submit Button */
+#submitBtn:disabled {
+    background-color: #999;
+    border-color: #999;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* Submitted Form Results */
+#formResults {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f0f7f2;
+    border-radius: 10px;
+}
+
+#formResults p {
+    margin-bottom: 8px;
+}

@@ -1106,10 +1106,9 @@ section,
   color: var(--contrast-color);
 }
 
-.contact .php-email-form {
-  height: 100%;
+.contact #contactForm {
+    height: auto;
 }
-
 .contact .php-email-form input[type=text],
 .contact .php-email-form input[type=email],
 .contact .php-email-form textarea {
