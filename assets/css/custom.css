@@ -130,3 +130,52 @@ a:hover {
     background-color: #328653;
     transform: translateY(-4px);
 }
+
+/* Unordered List */
+ul {
+    list-style-type: square;
+    padding-left: 25px;
+}
+
+ul li {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+/* Ordered List */
+ol {
+    list-style-type: decimal;
+    padding-left: 25px;
+}
+
+ol li {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+/* Services Table */
+.services table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.services th {
+    background-color: #22653a;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.services td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.services tr:nth-child(even) {
+    background-color: #f2f8f3;
+}
+
+.services tr:hover {
+    background-color: #e2f0e5;
+}
