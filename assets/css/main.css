@@ -1457,3 +1457,8 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+/* Fix Portfolio Graph Container */
+.portfolio .isotope-container {
+    min-height: 350px !important;
+    height: auto !important;
+}
