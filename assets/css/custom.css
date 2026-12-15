@@ -291,3 +291,63 @@ ol li {
     font-size: 30px;
     color: #328653;
 }
+
+/* Animated Gradient - Services */
+.services {
+    background: linear-gradient(
+        -45deg,
+        #dff3e4,
+        #dceef8,
+        #b8e0c5,
+        #e3f2fd
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Animated Shapes in About */
+.about-shapes {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.shape {
+    border-radius: 50%;
+    animation: floatShape 3s ease-in-out infinite;
+}
+
+.circle-one {
+    width: 55px;
+    height: 55px;
+    background-color: #4caf70;
+}
+
+.circle-two {
+    width: 40px;
+    height: 40px;
+    background-color: #2196b8;
+    animation-delay: 1s;
+}
+
+@keyframes floatShape {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
