@@ -372,3 +372,20 @@ ol li {
 #formResults p {
     margin-bottom: 8px;
 }
+
+/* Real-time form validation */
+
+#contactForm .invalid {
+    border: 2px solid red !important;
+}
+
+#contactForm .valid {
+    border: 1px solid #4caf70;
+}
+
+.field-error {
+    display: block;
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
