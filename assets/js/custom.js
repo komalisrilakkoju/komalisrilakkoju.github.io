@@ -225,3 +225,141 @@ clearBtn.addEventListener("click", function () {
     checkForm();
 });
 });
+// LAB 12 - Skills Data and Dynamic Cards
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const skills = [
+        { name: "Machine Learning", status: "Planned", xp: 70 },
+        { name: "Data Analysis", status: "Planned", xp: 60 },
+        { name: "Python Programming", status: "In Progress", xp: 80 },
+        { name: "C++ Programming", status: "In Progress", xp: 50 },
+        { name: "HTML and CSS", status: "Completed", xp: 40 },
+        { name: "Git and GitHub", status: "Completed", xp: 40 }
+    ];
+
+    // Calculate XP, level, rank and progress
+    // Update skill statistics
+function updateStatistics() {
+    const completedSkills = skills.filter(
+        skill => skill.status === "Completed"
+    );
+
+    const totalSkills = skills.length;
+    const completedCount = completedSkills.length;
+    const completion = Math.round(
+        (completedCount / totalSkills) * 100
+    );
+
+    document.getElementById("totalSkills").textContent = totalSkills;
+    document.getElementById("completedSkillsCount").textContent = completedCount;
+    document.getElementById("completionRate").textContent = completion + "%";
+}
+function updateProgress() {
+
+   const completedSkills = skills.filter(
+    skill => skill.status === "Completed"
+);
+
+const totalXP = completedSkills.reduce(
+    (total, skill) => total + skill.xp, 0
+);
+
+
+    let level, rank, currentLevelXP, nextLevelXP;
+
+    if (totalXP < 50) {
+        level = 1;
+        rank = "Beginner";
+        currentLevelXP = 0;
+        nextLevelXP = 50;
+    } else if (totalXP < 150) {
+        level = 2;
+        rank = "Trainee";
+        currentLevelXP = 50;
+        nextLevelXP = 150;
+    } else if (totalXP < 300) {
+        level = 3;
+        rank = "Specialist";
+        currentLevelXP = 150;
+        nextLevelXP = 300;
+    } else {
+        level = 4;
+        rank = "Professional";
+        currentLevelXP = 300;
+        nextLevelXP = 300;
+    }
+
+    const progress = level === 4
+        ? 100
+        : ((totalXP - currentLevelXP) / (nextLevelXP - currentLevelXP)) * 100;
+
+    document.getElementById("totalXP").textContent = totalXP + " XP";
+    document.getElementById("currentLevel").textContent = "Level " + level;
+    document.getElementById("currentRank").textContent = rank;
+    document.getElementById("currentXP").textContent = totalXP + " XP";
+    document.getElementById("nextLevelXP").textContent = nextLevelXP + " XP";
+    document.getElementById("xpProgressFill").style.width = progress + "%";
+}
+
+
+// Generate skill cards
+function renderSkills() {
+
+    const columns = {
+        "Planned": document.getElementById("plannedSkills"),
+        "In Progress": document.getElementById("inProgressSkills"),
+        "Completed": document.getElementById("completedSkills")
+    };
+
+    // Remove old cards
+    Object.values(columns).forEach(column => {
+        column.querySelectorAll(".skill-card").forEach(card => card.remove());
+    });
+
+    // Generate new cards
+    skills.forEach(skill => {
+
+        const card = document.createElement("div");
+        card.className = "skill-card";
+
+        card.innerHTML = `
+            <h4>${skill.name}</h4>
+            <p>Status: ${skill.status}</p>
+            <span>${skill.xp} XP</span>
+        `;
+
+        const statusSelect = document.createElement("select");
+        statusSelect.className = "form-control";
+
+        ["Planned", "In Progress", "Completed"].forEach(status => {
+
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+
+            if (status === skill.status) {
+                option.selected = true;
+            }
+
+            statusSelect.appendChild(option);
+        });
+
+        statusSelect.addEventListener("change", function () {
+            skill.status = this.value;
+            renderSkills();
+            updateProgress();
+            updateStatistics();
+        });
+
+        card.appendChild(statusSelect);
+        columns[skill.status].appendChild(card);
+    });
+}
+
+
+// Initial display
+renderSkills();
+updateProgress();
+updateStatistics();
+});
